@@ -1,0 +1,29 @@
+{
+  "examples": [
+    {
+      "name": "Arithmetic Expressions",
+      "grammar": "E -> E + T | T\nT -> T * F | F\nF -> ( E ) | id",
+      "tokens": "id + id * id"
+    },
+    {
+      "name": "Simple Language",
+      "grammar": "S -> A B\nA -> a A | a\nB -> b B | b",
+      "tokens": "a b"
+    },
+    {
+      "name": "Balanced Parentheses",
+      "grammar": "S -> ( S ) S | eps",
+      "tokens": "( ( ) )"
+    },
+    {
+      "name": "Optional Elements",
+      "grammar": "S -> A B\nA -> a | eps\nB -> b",
+      "tokens": "b"
+    },
+    {
+      "name": "Function Calls",
+      "grammar": "E -> id ( E ) | id\nE -> E , E | E",
+      "tokens": "id ( id , id )"
+    }
+  ]
+}

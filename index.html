@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parsing Techniques — Compiler Construction</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <nav class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-brand">
+                <i class="fas fa-microchip"></i>
+                <span>Parsing Techniques — Compiler Construction</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="layout">
+
+        <!-- LEFT PANEL -->
+        <aside class="panel panel-left">
+
+            <!-- Grammar Card -->
+            <div class="card">
+                <div class="card-head">
+                    <h3><i class="fas fa-code"></i> Grammar</h3>
+                </div>
+                <div class="card-body">
+                    <textarea id="grammar" spellcheck="false"
+                        placeholder="E -> E + T | T&#10;T -> T * F | F&#10;F -> ( E ) | id"></textarea>
+                </div>
+            </div>
+
+            <!-- Presets -->
+            <div class="card">
+                <div class="card-head">
+                    <h3><i class="fas fa-bookmark"></i> Presets</h3>
+                </div>
+                <div class="card-body preset-row">
+                    <button class="preset-btn" data-preset="expr">Expr</button>
+                    <button class="preset-btn" data-preset="simple">Simple</button>
+                    <button class="preset-btn" data-preset="assign">Assign</button>
+                    <button class="preset-btn" data-preset="epsilon">ε-prod</button>
+                </div>
+            </div>
+
+            <!-- Build -->
+            <button id="buildBtn" class="btn-build">
+                <i class="fas fa-cogs"></i> Build All Parsers
+            </button>
+
+            <!-- Parse Input -->
+            <div class="card">
+                <div class="card-head">
+                    <h3><i class="fas fa-terminal"></i> Input String to Parse</h3>
+                </div>
+                <div class="card-body">
+                    <input type="text" id="tokens" placeholder="id + id * id" spellcheck="false">
+                    <button id="parseBtn" class="btn-parse">
+                        <i class="fas fa-play"></i> Parse Input
+                    </button>
+                </div>
+            </div>
+
+            <!-- Clear -->
+            <button id="clearBtn" class="btn-clear-all">
+                <i class="fas fa-eraser"></i> Clear All
+            </button>
+
+        </aside>
+
+        <!-- RIGHT PANEL -->
+        <main class="panel panel-right">
+
+            <!-- Tabs -->
+            <div class="tab-bar">
+                <button class="tab active" data-tab="overview"><i class="fas fa-home"></i> Overview</button>
+                <button class="tab" data-tab="grammar-tab"><i class="fas fa-list-ol"></i> Grammar</button>
+                <button class="tab" data-tab="first-follow"><i class="fas fa-subscript"></i> FIRST / FOLLOW</button>
+                <button class="tab" data-tab="ll1"><i class="fas fa-arrow-down-wide-short"></i> LL(1)</button>
+                <button class="tab" data-tab="lr0"><i class="fas fa-layer-group"></i> LR(0)</button>
+                <button class="tab" data-tab="slr"><i class="fas fa-table-cells"></i> SLR(1)</button>
+                <button class="tab" data-tab="clr"><i class="fas fa-table-cells-large"></i> CLR(1)</button>
+                <button class="tab" data-tab="lalr"><i class="fas fa-table-columns"></i> LALR(1)</button>
+                <button class="tab" data-tab="comparison"><i class="fas fa-scale-balanced"></i> Compare</button>
+            </div>
+
+            <!-- Tab Panes -->
+            <div class="pane-area">
+
+                <div class="pane active" id="overview">
+                    <div class="card result-card">
+                        <div class="card-head"><h3><i class="fas fa-info-circle"></i> Getting Started</h3></div>
+                        <div class="card-body placeholder-body">
+                            <p>Enter a context-free grammar on the left, or pick a preset. Then click <strong>Build All Parsers</strong> to compute:</p>
+                            <ul>
+                                <li><strong>FIRST &amp; FOLLOW</strong> sets for every non-terminal</li>
+                                <li><strong>LL(1)</strong> predictive parse table &amp; conflict check</li>
+                                <li><strong>LR(0) / SLR(1) / CLR(1) / LALR(1)</strong> item sets, ACTION/GOTO tables &amp; conflicts</li>
+                                <li>A side-by-side <strong>comparison</strong> of all five techniques</li>
+                            </ul>
+                            <p>Optionally enter an input string and click <strong>Parse Input</strong> to see a step-by-step trace.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pane" id="grammar-tab">
+                    <div class="card result-card">
+                        <div class="card-head"><h3><i class="fas fa-list-ol"></i> Productions</h3></div>
+                        <div class="card-body"><div id="grammarOutput" class="output-block">📦 No grammar built yet</div></div>
+                    </div>
+                </div>
+
+                <div class="pane" id="first-follow">
+                    <div class="card result-card">
+                        <div class="card-head"><h3><i class="fas fa-subscript"></i> FIRST &amp; FOLLOW Sets</h3></div>
+                        <div class="card-body"><div id="firstFollowOutput" class="output-block">🔣 No sets computed yet</div></div>
+                    </div>
+                </div>
+
+                <div class="pane" id="ll1">
+                    <div class="card result-card">
+                        <div class="card-head"><h3><i class="fas fa-arrow-down-wide-short"></i> LL(1) Predictive Parser</h3></div>
+                        <div class="card-body"><div id="ll1Output" class="output-block">📋 No LL(1) table yet</div></div>
+                    </div>
+                </div>
+
+                <div class="pane" id="lr0">
+                    <div class="card result-card">
+                        <div class="card-head"><h3><i class="fas fa-layer-group"></i> LR(0) Parser</h3></div>
+                        <div class="card-body"><div id="lr0Output" class="output-block">📦 No LR(0) states yet</div></div>
+                    </div>
+                </div>
+
+                <div class="pane" id="slr">
+                    <div class="card result-card">
+                        <div class="card-head"><h3><i class="fas fa-table-cells"></i> SLR(1) Parser</h3></div>
+                        <div class="card-body"><div id="slrOutput" class="output-block">📋 No SLR(1) table yet</div></div>
+                    </div>
+                </div>
+
+                <div class="pane" id="clr">
+                    <div class="card result-card">
+                        <div class="card-head"><h3><i class="fas fa-table-cells-large"></i> CLR(1) Canonical LR Parser</h3></div>
+                        <div class="card-body"><div id="clrOutput" class="output-block">📋 No CLR(1) table yet</div></div>
+                    </div>
+                </div>
+
+                <div class="pane" id="lalr">
+                    <div class="card result-card">
+                        <div class="card-head"><h3><i class="fas fa-table-columns"></i> LALR(1) Parser</h3></div>
+                        <div class="card-body"><div id="lalrOutput" class="output-block">📋 No LALR(1) table yet</div></div>
+                    </div>
+                </div>
+
+                <div class="pane" id="comparison">
+                    <div class="card result-card">
+                        <div class="card-head"><h3><i class="fas fa-scale-balanced"></i> Technique Comparison</h3></div>
+                        <div class="card-body"><div id="comparisonOutput" class="output-block">📊 No comparison yet</div></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="grammar.js"></script>
+    <script src="ll1.js"></script>
+    <script src="lr.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
